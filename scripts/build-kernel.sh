@@ -48,8 +48,8 @@ make -C "$LINUX_DIR" ARCH=arm64 CROSS_COMPILE="$CROSS_COMPILE" -j"$JOBS" Image.g
 
 mkdir -p "$OUT"
 install -m 0644 "$LINUX_DIR/arch/arm64/boot/Image.gz" "$OUT/Image.gz"
-install -m 0644 "$LINUX_DIR/arch/arm64/boot/dts/apple/t8010-d101.dtb" "$OUT/t8010-d101.dtb"
+install -m 0644 "$LINUX_DIR/arch/arm64/boot/dts/apple/t8010-d11.dtb" "$OUT/t8010-d11.dtb"
 
 log "wrote $OUT/Image.gz"
-log "wrote $OUT/t8010-d101.dtb"
-sha256sum "$OUT/Image.gz" "$OUT/t8010-d101.dtb"
+log "wrote $OUT/t8010-d11.dtb"
+sha256sum "$OUT/Image.gz" "$OUT/t8010-d11.dtb"

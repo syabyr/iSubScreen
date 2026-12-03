@@ -31,8 +31,8 @@ struct udisp_frame_header {
 	uint32_t payload_total:22;
 } __attribute__((packed));
 
-#define W 750
-#define H 1334
+#define W 1080
+#define H 1920
 #define DEFAULT_REPEAT 2
 
 static void usage(FILE *out)

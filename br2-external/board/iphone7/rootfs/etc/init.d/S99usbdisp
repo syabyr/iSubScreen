@@ -29,7 +29,8 @@ MNT=/dev/usb-ffs/$FFS
 PIDFILE=/run/usbdisp.pid
 VID=0x303a
 PID=0x2986
-PRODUCT="iphoneudisp0_R750x1334_Ejpg4_Fps30_Bl4000"
+FB_WH=$(cat /sys/class/graphics/fb0/virtual_size 2>/dev/null | tr ',' 'x')
+PRODUCT="iphoneudisp0_R${FB_WH:-750x1334}_Ejpg4_Fps30_Bl4000"
 
 mkdir -p /run /sys/kernel/config
 mount -t configfs none /sys/kernel/config 2>/dev/null
