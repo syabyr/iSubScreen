@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# Build the Hoolock kernel with the 16K-page config and the local patches.
+# Build the Hoolock kernel with the 4K-page config (A8/T7000) and local patches.
 set -euo pipefail
 
 ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 LINUX_DIR=${LINUX_DIR:-$ROOT/src/linux}
 CROSS_COMPILE=${CROSS_COMPILE:-aarch64-linux-gnu-}
 JOBS=${JOBS:-$(nproc)}
-CONFIG=${CONFIG:-$ROOT/kernel/config-16k}
+CONFIG=${CONFIG:-$ROOT/kernel/config-4k}
 OUT=${OUT:-$ROOT/artifacts/kernel}
 
 log() { printf '[kernel] %s\n' "$*"; }
@@ -48,8 +48,8 @@ make -C "$LINUX_DIR" ARCH=arm64 CROSS_COMPILE="$CROSS_COMPILE" -j"$JOBS" Image.g
 
 mkdir -p "$OUT"
 install -m 0644 "$LINUX_DIR/arch/arm64/boot/Image.gz" "$OUT/Image.gz"
-install -m 0644 "$LINUX_DIR/arch/arm64/boot/dts/apple/t8010-d101.dtb" "$OUT/t8010-d101.dtb"
+install -m 0644 "$LINUX_DIR/arch/arm64/boot/dts/apple/t7000-n56.dtb" "$OUT/t7000-n56.dtb"
 
 log "wrote $OUT/Image.gz"
-log "wrote $OUT/t8010-d101.dtb"
-sha256sum "$OUT/Image.gz" "$OUT/t8010-d101.dtb"
+log "wrote $OUT/t7000-n56.dtb"
+sha256sum "$OUT/Image.gz" "$OUT/t7000-n56.dtb"

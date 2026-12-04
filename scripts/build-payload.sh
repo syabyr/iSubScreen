@@ -8,7 +8,7 @@ ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 
 M1N1=${M1N1:-$ROOT/artifacts/m1n1/m1n1.bin}
 KERNEL=${KERNEL:-$ROOT/artifacts/kernel/Image.gz}
-DTB=${DTB:-$ROOT/artifacts/kernel/t8010-d101.dtb}
+DTB=${DTB:-$ROOT/artifacts/kernel/t7000-n56.dtb}
 ROOTFS=${ROOTFS:-$ROOT/build/output/images/rootfs.cpio.gz}
 OUT=${OUT:-$ROOT/artifacts/m1n1-linux-buildroot-pongo.bin}
 BOOTARGS=${BOOTARGS:-console=tty0 nokaslr fbcon=nodefer consoleblank=0}
