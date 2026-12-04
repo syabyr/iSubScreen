@@ -418,9 +418,9 @@ int xfz1986_drm_device_init(struct xfz1986_drm_device *xdev)
 		return ret;
 	}
 
-	dev->mode_config.min_width = mode_w;
+	dev->mode_config.min_width = 0;
 	dev->mode_config.max_width = mode_w;
-	dev->mode_config.min_height = mode_h;
+	dev->mode_config.min_height = 0;
 	dev->mode_config.max_height = mode_h;
 	dev->mode_config.funcs = &xfz1986_mode_config_funcs;
 
